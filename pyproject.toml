@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "youtube-subtitle-pipeline"
+version = "0.1.0"
+description = "Research pipeline for speaker-aware subtitle generation from multi-speaker web videos."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Research use"}
+authors = [{name = "youtube-subtitle-research"}]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+ml = [
+  "numpy",
+  "pyannote.audio",
+  "speechbrain",
+  "torchaudio",
+  "transformers",
+  "accelerate",
+  "qwen-vl-utils",
+  "decord",
+  "av",
+  "soundfile",
+]
+
+[project.scripts]
+ysub = "ysub.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
