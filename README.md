@@ -1,9 +1,8 @@
 # Speaker-Aware Subtitle Research Pipeline
 
-複数人が話す動画・音声から、話者を意識した字幕を生成して評価するための
-Colab向け研究用パイプラインです。
+複数人が話す動画・音声から、話者を意識した字幕を生成して評価することを目的としたものです
+未完成，精度は現時点で低いです
 
-この公開用フォルダは、現在の本筋である `03` から `05` のColabノートブックを中心に整理したものです。古い探索ノートブック、APIサービス実験用スクリプト、ローカルキャッシュ、生成済みデータ、モデル重み、実験結果、秘密情報は含めていません。
 
 ## 何ができるか
 
@@ -115,30 +114,3 @@ experiment_report.md     研究レポート
 dashboard.html           グラフ付きダッシュボード
 clips/<clip_id>/<B*>/    各手法の字幕、JSON、スクリプト、プレビューなど
 ```
-
-AMI小規模pilotは主に次へ出ます。
-
-```text
-05_results/ami_ES2002a_*
-02_work/ami_ES2002a/
-```
-
-## ローカル確認
-
-GitHubへ載せる前に、コピーしたフォルダ内で次を実行します。
-
-```bash
-cd youtube_subtitle_pipeline
-PYTHONPATH=src python3 -m unittest discover -s tests -v
-python3 -m compileall -q src scripts
-```
-
-## 含めていないもの
-
-- ダウンロード済み動画・音声・字幕データ。
-- WhisperX、pyannote、SpeechBrain、Qwenなどのモデル重み。
-- Colab Secrets、HF token、API key。
-- `01_data/`, `02_work/`, `05_results/`, `06_reports/` の生成物。
-- 古い探索ノートブックや、現在のB0-B7本筋で使わない外部APIサービスrunner。
-
-このため、GitHubにはコードとノートブックだけを置き、実データと実験結果はColab上のGoogle Driveに生成する運用です。
